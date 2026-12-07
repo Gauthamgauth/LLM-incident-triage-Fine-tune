@@ -1,7 +1,6 @@
 import json, os, re, time
 from pathlib import Path
 
-import ollama
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
@@ -12,7 +11,18 @@ from contract import SYSTEM_PROMPT, TOOLS
 load_dotenv(Path(__file__).with_name(".env"))
 st.set_page_config(page_title="Incident triage", page_icon=":material/emergency:", layout="wide")
 
-MODEL = "incident-triage"
+# "ollama" = local model on this laptop, "space" = fine-tuned model on the HF Space (GPU)
+BACKEND = os.getenv("BACKEND", "space").lower()
+OLLAMA_MODEL = "incident-triage"
+SPACE_ID = os.getenv("SPACE_ID", "GowthamAIML24/incident-triage-api")
+BACKEND_INFO = {
+    "ollama": ("running locally in Ollama (GGUF Q4_K_M)",
+               "Model is thinking on CPU (about 15-60 s)...", "Is Ollama running?"),
+    "space": ("served from a Hugging Face Space (ZeroGPU)",
+              "Calling the model on Hugging Face (5-20 s, up to 2 min if the Space is waking up)...",
+              "Is the Space running?"),
+}
+
 NAMES = {"teacher gpt-4o-mini": "Teacher (gpt-4o-mini)", "Qwen3-4B base": "Qwen3-4B base",
          "Qwen3-4B fine-tuned": "Fine-tuned v1", "Qwen3-4B fine-tuned v2": "Fine-tuned v2"}
 METRICS = ["valid", "severity", "category", "action", "all3"]
@@ -44,8 +54,9 @@ def load_results():
     return pd.DataFrame(json.load(open(path))).T.rename(index=NAMES)
 
 
-def triage(incident):
-    r = ollama.chat(model=MODEL, tools=TOOLS, options={"temperature": 0},
+def triage_ollama(incident):
+    import ollama  # only needed locally
+    r = ollama.chat(model=OLLAMA_MODEL, tools=TOOLS, options={"temperature": 0},
                     messages=[{"role": "system", "content": SYSTEM_PROMPT},
                               {"role": "user", "content": incident}])
     calls = [{"name": c.function.name, "arguments": dict(c.function.arguments)}
@@ -56,12 +67,33 @@ def triage(incident):
     return calls
 
 
+@st.cache_resource(show_spinner="Connecting to the Hugging Face Space...")
+def space_client():
+    import inspect
+    from gradio_client import Client
+    token = os.getenv("HF_TOKEN")
+    kw = "token" if "token" in inspect.signature(Client).parameters else "hf_token"
+    return Client(SPACE_ID, **({kw: token} if token else {}))
+
+
+def triage_space(incident):
+    res = space_client().predict(incident, api_name="/triage")
+    if isinstance(res, str):
+        res = json.loads(res)
+    return res.get("calls", [])
+
+
+def triage(incident):
+    return triage_ollama(incident) if BACKEND == "ollama" else triage_space(incident)
+
+
 def use_sample():
     st.session_state.incident = SAMPLES[st.session_state.sample]
 
 
+where, spinner_text, error_title = BACKEND_INFO.get(BACKEND, BACKEND_INFO["space"])
 st.title("Incident triage with a fine-tuned Qwen3-4B")
-st.caption("QLoRA fine-tune distilled from gpt-4o-mini, running locally in Ollama (GGUF Q4_K_M).")
+st.caption(f"QLoRA fine-tune distilled from gpt-4o-mini, {where}.")
 
 view = st.segmented_control("View", ["Triage", "Eval results"], default="Triage",
                             label_visibility="collapsed", required=True, key="view")
@@ -79,14 +111,14 @@ if view == "Triage":
 
     with right:
         if run:
-            with st.spinner("Model is thinking on CPU (about 15-60 s)..."):
+            with st.spinner(spinner_text):
                 t0 = time.time()
                 try:
                     st.session_state.calls = triage(st.session_state.incident)
                     st.session_state.secs = time.time() - t0
                 except Exception as e:
                     st.session_state.calls = None
-                    st.error(f"Could not reach Ollama: {e}", title="Is Ollama running?")
+                    st.error(f"Could not reach the model: {e}", title=error_title)
 
         calls = st.session_state.get("calls")
         if calls:
