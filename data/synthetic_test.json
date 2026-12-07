@@ -1,0 +1,122 @@
+[
+ {
+  "source": "synthetic/network",
+  "incident": "Prometheus Alert: Network Latency Alert triggered for payments-api at 2023-10-12T08:32:10Z. Average latency exceeded 200ms, current value: 250ms. Check network routes and performance metrics."
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Customer support ticket: User reported issues accessing the inventory-db. Timestamp: 2023-10-12 09:15:30. Error message: 'Unable to connect to the database, network timeout after 30 seconds.'"
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Slack notification from on-call engineer: @channel Attention! There’s an ongoing network outage affecting user-signup-service. Detected at 2023-10-12T09:47:53Z. Initial response time over 5000ms, with connection attempts failing."
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Kubernetes event: Warning on orders-db pod. Timestamp: 2023-10-12T10:05:12Z. Description: 'Container is unhealthy due to network communication error with service: payment-gateway. Check service health and connectivity.'"
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "CI/CD failure: Build for promotions-service at commit 1a2b3c failed due to network timeout on dependencies. Log: 'Failed to install package xyz due to network issue. Retrying…'"
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Datadog Alert: Critical network packet loss detected for chatbot-service, at 2023-10-12T10:35:45Z. Packet loss rate hit 15%. Connection logs indicate possible DDoS attack. Immediate investigation required."
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Customer support ticket: Report received at 2023-10-12 11:12:05 from user ID 9823. User unable to submit orders due to network disconnection. Error log shows: '500 Internal Server Error: Network unreachable.' Action needed urgently."
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "On-call Slack message at 2023-10-12T11:50:23Z: Attention @team, we have a high number of dropped connections on notification-service since 10:30 AM. Network logs show over 300 dropped packets. Investigating..."
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Kubernetes event: Info message for checkout-api service pod. Timestamp: 2023-10-12T12:00:00Z. 'Pod restarted due to network issues, might cause temporary service disruption. Check your endpoints for responsiveness.'"
+ },
+ {
+  "source": "synthetic/network",
+  "incident": "Prometheus Alert: DNS resolution failure triggered for user-auth-service at 2023-10-12T12:15:15Z. 95th percentile latency at 1.5 seconds when attempting to resolve service name. Investigate DNS service status."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "2023-10-20T14:32:10Z: alert: Database connection failure for orders-db. Current connections: 0, max connections: 100. Error: 'could not connect to server: Connection refused'. Suggest checking the database status."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "Customer support ticket #5821 created on 2023-10-19: User reports intermittent slow queries on users-db affecting logins. Average query time spiked from 120ms to 800ms around 10:15 AM UTC. Log traces attached."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "On-call message in Slack at 2023-10-21 02:07:45: \"@team, we're seeing increased error rates in the payments-api. 500 Internal Server Error. Possible database timeout issues. Check PostgreSQL logs on server pg-12!\""
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "Kubernetes event recorded at 2023-10-22T08:14:00Z: Pod payments-api-67fcd8d977-nb6sw has restarted due to failed readiness probe. Last successful probe at 06:53:21, error response: 'failed to connect to database: connect: database is closed'."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "Datadog alert triggered on 2023-10-20T11:45:00Z: 'CPU usage exceeds threshold' for db-backup-service: 92% utilization. Check if backup job is causing an increase in database load. Closely observe during next backup window."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "CI/CD pipeline failed on 2023-10-21 at 15:55:00 UTC: Tests failed due to 'DatabaseMigrationError: migration failed on orders-db: column 'total_price' does not exist'. Please check migration scripts for changes to the schema."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "2023-10-23T09:12:30Z: alert in Prometheus: High latency detected in invoices-db. 95th percentile latency at 250ms over the last 5 minutes. Investigate potential slow-running queries contributing to the latency."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "Customer support ticket #5912 logged on 2023-10-19: 'I cannot access my order history.'. Identified issue with inventory-db; response times averaging 1.5 seconds, leading to timeouts. Urgent investigation requested."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "On 2023-10-21T18:00:00Z: emergency maintenance initiated on catalog-db. All read queries failing with 'Error 1040: too many connections'. Maximum connections were reached at 17:50; operations halted."
+ },
+ {
+  "source": "synthetic/database",
+  "incident": "2023-10-20T17:30:43Z: Database host db-cluster-5 on alert. Disk usage at 95%, potentially leading to failures in transactions. Consider increasing storage or cleaning up unused data. Current writes/sec: 350, reads/sec: 700."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-11 14:15:23 - Alert: Storage usage for 'user-data-s3' has exceeded 90% capacity. Current usage: 90.5%. Please consider archiving unused data. Metric: Free space = 2GB remaining."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-12 09:45:00 - Ticket #12456: Customer reports that they cannot save new orders in the 'orders-db'. Error message: 'Insufficient storage space. Please free up space and try again.' Current DB size: 200GB / 250GB."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-13 17:02:00 - Slack Message: @on-call: Replica set 'reports-db-replica-02' has gone down. Last successful heartbeat at 17:01. Attempting to restart. ETL jobs may fail until restored."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-14 08:30:45 - Kubernetes Event: Pod 'products-api-7c96c4f9c5-ktbsv' is in CrashLoopBackOff state. Reason: 'disk quota exceeded'. Disk usage: 100%. Please investigate pod disk usage."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-15 15:12:22 - CI/CD Build #567: Build failed for 'media-processing' service. Reason: 'Docker image not pushed. Error: No space left on device'. Please clear old images and try again."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-16 19:05:00 - Alert: 'fileserver' service is returning 500 error. Error log states: 'Cannot write file: filesystem full'. Attachments being processed are failing. Immediate action required."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-17 10:22:30 - Ticket #13302: Apiary team reports unresponsive application on 'analytics-db'. Error observed: 'Database is in read-only mode due to reached storage limit'. Current size: 950GB / 1TB."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-18 11:30:00 - Slack Message: @team: Alert - 'payments-api' service experiencing degraded performance. Transactional logging indicates 30% write failures over the last hour due to storage contention."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-19 16:45:17 - Kubernetes Event: 'logs-aggregator' pod has restarted 5 times in the last 10 minutes. Reason: 'Persistent volume claim not bound'. Please review storage provisioner status."
+ },
+ {
+  "source": "synthetic/storage",
+  "incident": "2023-10-20 14:00:00 - Alert: 'backup-service' execution failed. Last execution time: 2023-10-19 12:00. Error message: 'Not enough storage available for backups. Exiting backup process.' Please review storage allocation."
+ }
+]
