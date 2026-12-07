@@ -116,11 +116,14 @@ if view == "Triage":
                 try:
                     st.session_state.calls = triage(st.session_state.incident)
                     st.session_state.secs = time.time() - t0
+                    st.session_state.answered_for = st.session_state.incident
                 except Exception as e:
                     st.session_state.calls = None
                     st.error(f"Could not reach the model: {e}", title=error_title)
 
-        calls = st.session_state.get("calls")
+        # Only show a result if it belongs to the incident currently in the text box
+        same_text = st.session_state.get("answered_for") == st.session_state.incident
+        calls = st.session_state.get("calls") if same_text else None
         if calls:
             t = next((c["arguments"] for c in calls if c["name"] == "triage_incident"), None)
             action = next((c for c in calls if c["name"] != "triage_incident"), None)
